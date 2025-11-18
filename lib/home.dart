@@ -31,7 +31,7 @@ class _HomeState extends State<Home> {
         titleTextStyle: TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
-          fontSize: 24
+          fontSize: 24,
         ),
       ),
       body: Center(
@@ -52,7 +52,9 @@ class _HomeState extends State<Home> {
               child: Center(
                 child: CupertinoPicker(
                   itemExtent: 50,
-                  scrollController: FixedExtentScrollController(initialItem: _selectedIndex),
+                  scrollController: FixedExtentScrollController(
+                    initialItem: _selectedIndex,
+                  ),
                   onSelectedItemChanged: (value) {
                     _selectedIndex = value;
                     _dan = '${_gugudanList[_selectedIndex]}단';
@@ -70,10 +72,9 @@ class _HomeState extends State<Home> {
               color: Colors.blueGrey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (int i = 1; i < 10; i++)
-                    returnShowingText(_gugudanList[_selectedIndex], i),
-                ],
+                children: List.generate(9, (index) {
+                  return returnShowingText(_gugudanList[_selectedIndex], (index+1));
+                }),
               ),
             ),
           ],
